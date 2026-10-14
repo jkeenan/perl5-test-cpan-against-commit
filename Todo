@@ -1,2 +1,54 @@
 TODO list for Perl module Test::Against::Commit
 
+2026-10-14
+
+When testing large numbers of CPAN distributions with this library
+(or its predecessor, Test-Against-Dev), I have often encountered the problem
+that a particular distribution will have some sort of failure that causes the
+whole run to time out, crash or otherwise fail before I have all the .json.log
+files needed for analysis.  In this situation, process_modules():
+
+    my $modules_ref = $self->process_modules( {
+        module_file => '/path/to/cpan-river-file.txt',
+        title       => 'cpan-river-1000',
+        verbose     => 1,
+    } );
+
+... does not complete, does not return $modules_ref and, most importantly, never
+reaches analyze_json_logs():
+
+    my $fcdvfile = $self->analyze_json_logs( { verbose => 1, sep_char => '|' } );
+
+... which is the whole point of this module.
+
+It clearly would be good to make process_modules() more resilient to badly
+behaving distributions, but that may be beyond my skill set to achieve.  I
+can, however, think of two ways of *salvaging* the work already done and
+continuing forward to get usable results.
+
+First, suppose we were able to identify the results to date to determine the
+point in 'module_file' where processing ceased.  We then might be able to
+calculate a new 'module_list' of the as-yet-unprocessed CPAN modules, start a
+new process which skips the broken one and creates .json.log files for the
+remainder, thereby enabling us to reach the point of being able to call
+analyze_json_logs().
+
+Determining the "breaking module" is not necessarily obvious.  Module B might
+be the breaking module when the real culprit is one of its prerequisites,
+Module A, which does *not* appear in the list.  We would have to identify any
+and all of Module A's reverse dependencies farther down in the list lest we
+simply encounter breakage again.
+
+Second, and alternatively, suppose that it's more important for us to get
+*some* results sooner than repairing the list to avoid ongoing breakage.  That
+is, suppose that for business reasons we can be content with results from 250
+CPAN distributions when our original intent was to get results from 500
+distributions.  If that were so, then we could run a new program to which we
+would provide the same kind of command-line arguments we currently do, but
+skip everything up to analyze_json_logs() and work only with the already
+created logfiles.  We would skip the chore of weeding out breaking modules
+from the list, forego results as comprehensive as we originally wanted, but
+be able to provide some feedback to downstream users sooner.
+
+
+
