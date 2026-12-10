@@ -1370,7 +1370,7 @@ unlikely to work in its current form on Windows, Cygwin or VMS.
 
     James E Keenan
     CPAN ID: JKEENAN
-    jkeenan@cpan.org
+    jkeenan@pobox.com
     http://thenceforward.net/perl
 
 =head1 SUPPORT

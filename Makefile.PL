@@ -12,7 +12,7 @@ my $mm_ver = ExtUtils::MakeMaker->VERSION;
 WriteMakefile(
     NAME         => 'Test::Against::Commit',
     VERSION_FROM => 'lib/Test/Against/Commit.pm',
-    AUTHOR       => 'James E Keenan (jkeenan@cpan.org)',
+    AUTHOR       => 'James E Keenan (jkeenan@pobox.com)',
     ABSTRACT     => 'Test CPAN modules against Perl dev releases',
     CONFIGURE_REQUIRES => {
         'ExtUtils::MakeMaker' => 0,
