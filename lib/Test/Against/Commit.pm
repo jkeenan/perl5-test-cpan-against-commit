@@ -85,7 +85,7 @@ referred to as "core developers" or as the "Perl 5 Porters."
 
 This library is intended as a contribution to those efforts by enabling the
 Perl 5 Porters to assess the impact of changes in the Perl 5 core distribution
-CPAN libraries well in advance of production and maintenance releases.
+on CPAN libraries well in advance of production and maintenance releases.
 
 =head2 The Approach Test-Against-Commit Takes
 
